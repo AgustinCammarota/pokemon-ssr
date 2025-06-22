@@ -1,0 +1,8 @@
+<select class="flex bg-slate-900 text-white" name="select-language" id="selectLanguage">
+    @for (language of languages(); track language.code) {
+        <option
+                [value]=language.code
+                [disabled]=language.isDisabled
+        >{{language.flag}} {{language.text}}</option>
+    }
+</select>

@@ -1,10 +1,16 @@
 <nav
-  class="top-0 absolute z-50 w-full flex justify-end gap-4 px-2 py-3 bg-slate-900 text-white shadow-md"
+  class="top-0 absolute z-50 w-full flex justify-between bg-slate-900 text-white shadow-md"
 >
-  <a class="hover:underline" routerLink="/about" routerLinkActive="text-neutral-400">About</a>
-  <a class="hover:underline" routerLink="/pokemons/page/1" routerLinkActive="text-neutral-400"
-    >Pokemons</a
-  >
-  <a class="hover:underline" routerLink="/pricing" routerLinkActive="text-neutral-400">Pricing</a>
-  <a class="hover:underline" routerLink="/contact" routerLinkActive="text-neutral-400">Contact</a>
+  <div class="p-4">
+      <language-selector/>
+  </div>
+
+    <div class="p-4 flex justify-center items-center gap-4">
+        <a class="hover:underline" routerLink="/about" routerLinkActive="text-neutral-400">About</a>
+        <a class="hover:underline" routerLink="/pokemons/page/1" routerLinkActive="text-neutral-400"
+        >Pokemons</a
+        >
+        <a class="hover:underline" routerLink="/pricing" routerLinkActive="text-neutral-400">Pricing</a>
+        <a class="hover:underline" routerLink="/contact" routerLinkActive="text-neutral-400">Contact</a>
+    </div>
 </nav>
