@@ -1,0 +1,15 @@
+{
+  "pokemon.page.title": "Pokemon List",
+  "pokemon.page.subtitle": "Current Page:",
+  "language.selector.en": "English",
+  "language.selector.es": "Español",
+  "pokemon.page.error": "Ops, something was wrong!",
+  "pokemon.pagination.previous": "Previous",
+  "pokemon.pagination.next": "Next",
+  "navbar.link.one": "Pokemons",
+  "navbar.link.two": "Favorites",
+  "pokemon.meta.title": "Pokemon`s Name",
+  "pokemon.page.back": "Back",
+  "pokemon.page.abilities": "Abilities",
+  "pokemons.meta.title": "Pokemon SSR - Page"
+}

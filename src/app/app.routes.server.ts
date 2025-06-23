@@ -1,20 +1,8 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 import { inject } from '@angular/core';
-import { PokemonsService } from './pokemons/services/pokemons.service';
+import { PokemonsService } from '@pokemons/services/pokemons.service';
 
 export const serverRoutes: ServerRoute[] = [
-  {
-    path: 'about',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'pricing',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'contact',
-    renderMode: RenderMode.Prerender,
-  },
   {
     path: 'pokemons/page/:page',
     renderMode: RenderMode.Prerender,

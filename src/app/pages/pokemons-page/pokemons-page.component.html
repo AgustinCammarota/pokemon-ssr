@@ -1,6 +1,6 @@
-<h1 class="text-3xl">Listado de Pokemons</h1>
+<h1 class="text-3xl">{{ 'pokemon.page.title' | translate }}</h1>
 
-<h2 class="text-xl">Pagina Actual: {{ currentPage() }}</h2>
+<h2 class="text-xl">{{ 'pokemon.page.subtitle' | translate }} {{ currentPage() }}</h2>
 
 <hr class="my-2" />
 
@@ -9,19 +9,21 @@
 } @else if (this.isLoading()) {
   <pokemon-skeleton numberSkeleton="12321321321" />
 } @else {
-  <div>
-    <h3>Ups! Algo paso al cargar la informacion</h3>
+  <div class="error-container">
+    <h3>{{ 'pokemon.page.error' | translate }}</h3>
   </div>
 }
 
 <div class="flex justify-between my-5">
   <button
+    class="mt-2"
     [disabled]="currentPage() === 1"
     [routerLink]="['/pokemons/page', currentPage()! - 1]"
-    class="mt-2"
   >
-    Anterior
+    {{ 'pokemon.pagination.previous' | translate }}
   </button>
 
-  <button [routerLink]="['/pokemons/page', currentPage()! + 1]" class="mt-2">Siguiente</button>
+  <button class="mt-2" [routerLink]="['/pokemons/page', currentPage()! + 1]">
+    {{ 'pokemon.pagination.next' | translate }}
+  </button>
 </div>

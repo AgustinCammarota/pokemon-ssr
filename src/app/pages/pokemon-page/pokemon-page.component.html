@@ -15,10 +15,11 @@
   </section>
 } @else if (isError()) {
   <div>
-    <h3>Ups! tuvimos algunos problemas al cargar la información</h3>
+    <h3>{{ 'pokemon.page.error' | translate }}</h3>
   </div>
 } @else {
   <section class="flex flex-col justify-center mt-5">
+    <a class="font-bold" routerLink="/pokemons/page/1"><- {{ 'pokemon.page.back' | translate }}</a>
     <div class="flex justify-center">
       <h1 class="text-4xl font-bold capitalize my-5">{{ myPokemon?.name }}</h1>
     </div>
@@ -27,7 +28,7 @@
   <section class="flex flex-col justify-center items-center w-full">
     @let path = myPokemon?.sprites?.other?.['official-artwork']?.front_default ?? '';
 
-    <img [src]="path" [alt]="myPokemon?.name" width="256px" height="256px" class="w-64 h-64" />
+    <img [ngSrc]="path" [alt]="myPokemon?.name" width="256" height="256" priority />
 
     @let audio = myPokemon?.cries?.latest;
 
@@ -39,8 +40,8 @@
   </section>
 
   <section class="flex flex-col justify-center items-center mt-5">
-    <h2 class="text-2xl font-bold mt-2">Abilities</h2>
-    <div class="flex flex-wrap items-center">
+    <h2 class="text-2xl font-bold mt-2">{{ 'pokemon.page.abilities' | translate }}</h2>
+    <div class="flex flex-wrap items-center gap-6">
       @for (ability of myPokemon?.abilities; track ability?.ability?.name) {
         @let abilityName = ability?.ability?.name;
         <span class="text-xl mt-1 text-teal-50">

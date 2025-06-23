@@ -1,0 +1,15 @@
+{
+  "pokemon.page.title": "Lista de Pokemons",
+  "pokemon.page.subtitle": "Pagina Actual:",
+  "language.selector.en": "English",
+  "language.selector.es": "Español",
+  "pokemon.page.error": "Ups! Algo paso al cargar la informacion",
+  "pokemon.pagination.previous": "Anterior",
+  "pokemon.pagination.next": "Siguiente",
+  "navbar.link.one": "Pokemons",
+  "navbar.link.two": "Favoritos",
+  "pokemon.meta.title": "Nombre del Pokemon",
+  "pokemon.page.back": "Atras",
+  "pokemon.page.abilities": "Poderes",
+  "pokemons.meta.title": "Pokemon SSR - Pagina"
+}

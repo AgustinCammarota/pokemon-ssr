@@ -24,7 +24,9 @@ describe('PokemonPageComponent', () => {
 
     fixture = TestBed.createComponent(PokemonPageComponent);
     component = fixture.componentInstance;
-    mockPokemonService.loadPokemon.and.returnValue(new Promise(resolve => resolve(mockPokemon as Pokemon)));
+    mockPokemonService.loadPokemon.and.returnValue(
+      new Promise((resolve) => resolve(mockPokemon as Pokemon))
+    );
     fixture.detectChanges();
   });
 

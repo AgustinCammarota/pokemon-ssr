@@ -2,7 +2,7 @@
   [routerLink]="['/pokemon', pokemon().name]"
   class="bg-blue-500 h-44 bg-opacity-25 rounded-lg shadow-md flex flex-col p-4 items-center justify-center cursor-pointer animate-fadeIn"
 >
-  <img class="w-24 h-24" width="96px" height="96px" [src]="pokemonImg()" [alt]="pokemon().name" />
+  <img class="w-24 h-24" width="96" height="96" [ngSrc]="pokemonImg()" [alt]="pokemon().name" />
 
   <div class="text-center mt-2">
     <h2 class="text-xl font-bold capitalize text-white">

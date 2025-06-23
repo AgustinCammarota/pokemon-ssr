@@ -6,7 +6,6 @@ import { SimplePokemon } from '../../interfaces';
   selector: 'pokemon-list',
   imports: [PokemonCardComponent],
   templateUrl: './pokemon-list.component.html',
-  styleUrl: './pokemon-list.component.css',
 })
 export class PokemonListComponent {
   public pokemons = input.required<SimplePokemon[]>();

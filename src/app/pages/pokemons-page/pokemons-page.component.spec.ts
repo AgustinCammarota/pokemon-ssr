@@ -1,10 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import PokemonsPageComponent from './pokemons-page.component';
-import { PokemonsService } from '../../pokemons/services/pokemons.service';
+import { PokemonsService } from '@pokemons/services/pokemons.service';
 import { provideRouter } from '@angular/router';
-import { of } from 'rxjs';
-import { SimplePokemon } from '../../pokemons/interfaces';
+import { SimplePokemon } from '@pokemons/interfaces';
 
 const mockPokemons: SimplePokemon[] = [
   {
@@ -27,12 +26,13 @@ describe('PokemonsPageComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [PokemonsPageComponent],
-      providers: [provideRouter([]), { provide: PokemonsService, useValue: mockPokemonService }],
+      providers: [
+        provideRouter([]), { provide: PokemonsService, useValue: mockPokemonService }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PokemonsPageComponent);
     component = fixture.componentInstance;
-    mockPokemonService.loadPage.and.returnValue(of(mockPokemons));
+    mockPokemonService.loadPage.and.returnValue(new Promise(resolve => resolve(mockPokemons)));
     fixture.detectChanges();
   });
 
