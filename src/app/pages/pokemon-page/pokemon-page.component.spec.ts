@@ -2,8 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import PokemonPageComponent from './pokemon-page.component';
 import { provideRouter } from '@angular/router';
-import { PokemonsService } from '../../pokemons/services/pokemons.service';
-import { Pokemon } from '../../pokemons/interfaces';
+import { PokemonsService } from '@pokemons/services/pokemons.service';
+import { Pokemon } from '@pokemons/interfaces';
 
 const mockPokemon = {
   id: 1,
