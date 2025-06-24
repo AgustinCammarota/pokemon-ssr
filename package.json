@@ -10,6 +10,7 @@
     "serve:ssr:pokemon-ssr": "node dist/pokemon-ssr/server/server.mjs",
     "lint": "ng lint",
     "format": "prettier --write \"src/**/*.{ts,html,scss}\"",
+    "check": "prettier --check \"src/**/*.{ts,html,scss}\"",
     "prepare": "husky install"
   },
   "private": true,
