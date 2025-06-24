@@ -4,6 +4,8 @@ import PokemonsPageComponent from './pokemons-page.component';
 import { PokemonsService } from '@pokemons/services/pokemons.service';
 import { provideRouter } from '@angular/router';
 import { SimplePokemon } from '@pokemons/interfaces';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
 
 const mockPokemons: SimplePokemon[] = [
   {
@@ -27,12 +29,24 @@ describe('PokemonsPageComponent', () => {
     await TestBed.configureTestingModule({
       imports: [PokemonsPageComponent],
       providers: [
-        provideRouter([]), { provide: PokemonsService, useValue: mockPokemonService }],
+        provideTanStackQuery(
+          new QueryClient({
+            defaultOptions: {
+              queries: {
+                gcTime: 1000 * 60 * 60 * 24,
+              },
+            },
+          })
+        ),
+        provideRouter([]),
+        provideTranslateService({ defaultLanguage: 'en' }),
+        { provide: PokemonsService, useValue: mockPokemonService },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PokemonsPageComponent);
     component = fixture.componentInstance;
-    mockPokemonService.loadPage.and.returnValue(new Promise(resolve => resolve(mockPokemons)));
+    mockPokemonService.loadPage.and.returnValue(new Promise((resolve) => resolve(mockPokemons)));
     fixture.detectChanges();
   });
 

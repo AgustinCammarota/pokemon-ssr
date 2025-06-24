@@ -26,7 +26,7 @@
   </section>
 
   <section class="flex flex-col justify-center items-center w-full">
-    @let path = myPokemon?.sprites?.other?.['official-artwork']?.front_default ?? '';
+    @let path = myPokemon?.sprites?.other?.['official-artwork']?.front_default ?? 'default';
 
     <img [ngSrc]="path" [alt]="myPokemon?.name" width="256" height="256" priority />
 

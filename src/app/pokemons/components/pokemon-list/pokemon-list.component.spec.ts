@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PokemonListComponent } from './pokemon-list.component';
 import { SimplePokemon } from '../../interfaces';
 import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
 
 const mockPokemons: SimplePokemon[] = [
   {
@@ -23,7 +24,7 @@ describe('PokemonListComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PokemonListComponent],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideTranslateService({ defaultLanguage: 'en' })],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PokemonListComponent);

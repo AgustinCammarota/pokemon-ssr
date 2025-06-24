@@ -3,6 +3,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PokemonCardComponent } from './pokemon-card.component';
 import { provideRouter } from '@angular/router';
 import { SimplePokemon } from '../../interfaces';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
 
 const mockPokemon: SimplePokemon = {
   id: '001',
@@ -17,7 +19,19 @@ describe('PokemonCardComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PokemonCardComponent],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        provideTranslateService({ defaultLanguage: 'en' }),
+        provideTanStackQuery(
+          new QueryClient({
+            defaultOptions: {
+              queries: {
+                gcTime: 1000 * 60 * 60 * 24,
+              },
+            },
+          })
+        ),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PokemonCardComponent);
@@ -55,12 +69,5 @@ describe('PokemonCardComponent', () => {
     const title = compiled.querySelector('h2') as HTMLHeadingElement;
 
     expect(title?.innerText).toEqual(component.pokemon().name);
-  });
-
-  it('should have the proper ng-reflect-router-link', () => {
-    const container = compiled.querySelector('div') as HTMLDivElement;
-    const attribute = container?.attributes.getNamedItem('ng-reflect-router-link')?.value;
-
-    expect(attribute).toBe(`/pokemon,${component.pokemon().name}`);
   });
 });

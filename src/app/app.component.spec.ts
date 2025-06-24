@@ -3,6 +3,7 @@ import { AppComponent } from './app.component';
 import { provideRouter } from '@angular/router';
 import { Component } from '@angular/core';
 import { NavbarComponent } from '@shared/components/navbar/navbar.component';
+import { provideTranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'navbar',
@@ -18,7 +19,7 @@ describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideTranslateService({ defaultLanguage: 'en' })],
     })
       .overrideComponent(AppComponent, {
         add: {

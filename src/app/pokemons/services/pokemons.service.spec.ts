@@ -5,6 +5,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideHttpClient } from '@angular/common/http';
 import { Pokemon, PokemonApiResponse, SimplePokemon } from '../interfaces';
 import { catchError, defer } from 'rxjs';
+import { provideTranslateService } from '@ngx-translate/core';
 
 const mockResponse: PokemonApiResponse = {
   count: 1302,
@@ -44,7 +45,11 @@ describe('PokemonsService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideTranslateService({ defaultLanguage: 'en' }),
+      ],
     });
     service = TestBed.inject(PokemonsService);
     httpMock = TestBed.inject(HttpTestingController);
