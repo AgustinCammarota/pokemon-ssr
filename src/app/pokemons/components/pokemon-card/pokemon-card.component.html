@@ -1,8 +1,15 @@
 <div
-  [routerLink]="['/pokemon', pokemon().name]"
   class="bg-blue-500 h-44 bg-opacity-25 rounded-lg shadow-md flex flex-col p-4 items-center justify-center cursor-pointer animate-fadeIn"
+  [routerLink]="['/pokemon', pokemon().name]"
 >
-  <img class="w-24 h-24" width="96" height="96" [ngSrc]="pokemonImg()" [alt]="pokemon().name" />
+  <img
+    class="w-24 h-24"
+    width="96"
+    height="96"
+    [style.view-transition-name]="pokemon().name"
+    [ngSrc]="pokemon().id | pokemonImage"
+    [alt]="pokemon().name"
+  />
 
   <div class="text-center mt-2">
     <h2 class="text-xl font-bold capitalize text-white">

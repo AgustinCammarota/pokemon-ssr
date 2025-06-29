@@ -1,0 +1,18 @@
+<section class="flex justify-between my-5" id="paginationSection">
+  <button
+    class="mt-2"
+    (click)="onClickBtn('prev')"
+    [disabled]="currentPage() === 1"
+    [routerLink]="['/pokemons/page', currentPage()! - 1]"
+  >
+    {{ 'pokemon.pagination.previous' | translate }}
+  </button>
+
+  <button
+    class="mt-2"
+    (click)="onClickBtn('next')"
+    [routerLink]="['/pokemons/page', currentPage()! + 1]"
+  >
+    {{ 'pokemon.pagination.next' | translate }}
+  </button>
+</section>

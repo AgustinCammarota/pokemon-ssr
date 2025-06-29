@@ -1,14 +1,14 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, httpResource, HttpResourceRef } from '@angular/common/http';
 import { catchError, lastValueFrom, map, throwError } from 'rxjs';
-import { Pokemon, PokemonApiResponse, SimplePokemon } from '../interfaces';
+import { Pokemon, PokemonApiResponseInterface, SimplePokemon } from '../interfaces';
 import { environment } from '@environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PokemonsService {
-  private http = inject(HttpClient);
+  private http: HttpClient = inject(HttpClient);
 
   public loadPage(page: number): Promise<SimplePokemon[]> {
     if (page !== 0) {
@@ -19,9 +19,11 @@ export class PokemonsService {
 
     return lastValueFrom(
       this.http
-        .get<PokemonApiResponse>(`${environment.pokeApi}/pokemon?offset=${page * 20}&limit=20`)
+        .get<PokemonApiResponseInterface>(
+          `${environment.pokeApi}/pokemon?offset=${page * 20}&limit=20`
+        )
         .pipe(
-          map((data: PokemonApiResponse) => {
+          map((data: PokemonApiResponseInterface) => {
             const simplePokemons: SimplePokemon[] = data.results.map((result) => ({
               id: result.url.split('/').at(-2) ?? '',
               name: result.name,
@@ -35,9 +37,9 @@ export class PokemonsService {
   public loadPokemons(): Promise<string[]> {
     return lastValueFrom(
       this.http
-        .get<PokemonApiResponse>(`${environment.pokeApi}/pokemon/?limit=5`)
+        .get<PokemonApiResponseInterface>(`${environment.pokeApi}/pokemon/?limit=5`)
         .pipe(
-          map((data: PokemonApiResponse): string[] =>
+          map((data: PokemonApiResponseInterface): string[] =>
             data.results.map((result): string => result.name)
           )
         )
@@ -51,6 +53,18 @@ export class PokemonsService {
           return throwError(() => new Error('Error'));
         })
       )
+    );
+  }
+
+  public loadPokemonRs(name: string): HttpResourceRef<Pokemon | undefined> {
+    return httpResource<Pokemon | undefined>(
+      () => ({
+        url: `${environment.pokeApi}/pokemon/${name}`,
+        method: 'GET',
+        transferCache: true,
+        reportProgress: true,
+      }),
+      { defaultValue: undefined }
     );
   }
 }

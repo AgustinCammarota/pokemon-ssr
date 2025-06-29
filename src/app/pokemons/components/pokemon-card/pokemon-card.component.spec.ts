@@ -5,6 +5,9 @@ import { provideRouter } from '@angular/router';
 import { SimplePokemon } from '../../interfaces';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
+import { describe, beforeEach, it, expect } from 'vitest';
+import { DebugElement, provideZonelessChangeDetection } from '@angular/core';
+import { By } from '@angular/platform-browser';
 
 const mockPokemon: SimplePokemon = {
   id: '001',
@@ -20,6 +23,7 @@ describe('PokemonCardComponent', () => {
     await TestBed.configureTestingModule({
       imports: [PokemonCardComponent],
       providers: [
+        provideZonelessChangeDetection(),
         provideRouter([]),
         provideTranslateService({ defaultLanguage: 'en' }),
         provideTanStackQuery(
@@ -50,12 +54,6 @@ describe('PokemonCardComponent', () => {
     expect(component.pokemon()).toEqual(mockPokemon);
   });
 
-  it('should generate the pokemon img value', () => {
-    expect(component.pokemonImg()).toEqual(
-      `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${component.pokemon().id}.png`
-    );
-  });
-
   it('should render the correct img values', () => {
     const img = compiled.querySelector('img') as HTMLImageElement;
 
@@ -66,8 +64,8 @@ describe('PokemonCardComponent', () => {
   });
 
   it('should render the correct h2 values', () => {
-    const title = compiled.querySelector('h2') as HTMLHeadingElement;
+    const title: DebugElement = fixture.debugElement.query(By.css('h2'));
 
-    expect(title?.innerText).toEqual(component.pokemon().name);
+    expect(title.nativeElement.textContent.trim()).toEqual(component.pokemon().name);
   });
 });

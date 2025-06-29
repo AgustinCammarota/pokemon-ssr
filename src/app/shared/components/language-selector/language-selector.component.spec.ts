@@ -2,6 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LanguageSelectorComponent } from './language-selector.component';
 import { provideTranslateService } from '@ngx-translate/core';
+import { describe, beforeEach, it, expect } from 'vitest';
+import { provideZonelessChangeDetection } from '@angular/core';
 
 describe('LanguageSelectorComponent', () => {
   let component: LanguageSelectorComponent;
@@ -9,7 +11,10 @@ describe('LanguageSelectorComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [provideTranslateService({ defaultLanguage: 'en' })],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideTranslateService({ defaultLanguage: 'en' }),
+      ],
       imports: [LanguageSelectorComponent],
     }).compileComponents();
 

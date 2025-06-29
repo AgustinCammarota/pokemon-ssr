@@ -1,0 +1,45 @@
+<section class="flex flex-col justify-center mt-5" id="pokemonDetailHeader">
+  <button
+    class="font-bold border-none w-28 bg-transparent hover:bg-transparent"
+    type="button"
+    (click)="clickHeader.emit(true)"
+  >
+    <- {{ 'pokemon.page.back' | translate }}
+  </button>
+  <div class="flex justify-center">
+    <h1 class="text-4xl font-bold capitalize my-5">{{ pokemon().name }}</h1>
+  </div>
+</section>
+
+<section class="flex flex-col justify-center items-center w-full" id="pokemonDetailInformation">
+  @let path = pokemon().sprites.other?.['official-artwork']?.front_default ?? 'default';
+
+  <img
+    [style.view-transition-name]="pokemon().name"
+    [ngSrc]="path"
+    [alt]="pokemon().name"
+    width="256"
+    height="256"
+    priority
+  />
+
+  @let audio = pokemon().cries.latest;
+
+  @if (audio) {
+    <audio controls>
+      <source [src]="audio" type="audio/wav" />
+    </audio>
+  }
+</section>
+
+<section class="flex flex-col justify-center items-center mt-5" id="pokemonDetailAbilities">
+  <h2 class="text-2xl font-bold mt-2">{{ 'pokemon.page.abilities' | translate }}</h2>
+  <div class="flex flex-wrap items-center gap-6">
+    @for (ability of pokemon().abilities; track ability?.ability?.name) {
+      @let abilityName = ability?.ability?.name;
+      <span class="text-xl mt-1 text-teal-50">
+        {{ abilityName }}
+      </span>
+    }
+  </div>
+</section>

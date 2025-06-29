@@ -1,4 +1,4 @@
-export interface PokemonApiResponse {
+export interface PokemonApiResponseInterface {
   count: number;
   next: string;
   previous: string;

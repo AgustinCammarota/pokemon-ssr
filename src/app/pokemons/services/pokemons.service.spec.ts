@@ -3,11 +3,13 @@ import { TestBed } from '@angular/core/testing';
 import { PokemonsService } from './pokemons.service';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { Pokemon, PokemonApiResponse, SimplePokemon } from '../interfaces';
+import { Pokemon, PokemonApiResponseInterface, SimplePokemon } from '../interfaces';
 import { catchError, defer } from 'rxjs';
 import { provideTranslateService } from '@ngx-translate/core';
+import { describe, beforeEach, it, expect, afterEach } from 'vitest';
+import { provideZonelessChangeDetection } from '@angular/core';
 
-const mockResponse: PokemonApiResponse = {
+const mockResponse: PokemonApiResponseInterface = {
   count: 1302,
   next: 'https://pokeapi.co/api/v2/pokemon/?offset=20&limit=20',
   previous: '1',
@@ -48,6 +50,7 @@ describe('PokemonsService', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideZonelessChangeDetection(),
         provideTranslateService({ defaultLanguage: 'en' }),
       ],
     });

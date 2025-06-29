@@ -4,26 +4,26 @@
 
 <hr class="my-2" />
 
-@if (this.isSuccess() && pokemons()?.length) {
-  <pokemon-list [pokemons]="pokemons()!" />
-} @else if (this.isLoading()) {
+@defer (when (isSuccess() || isError()); hydrate on viewport) {
+  @if (pokemons()?.length) {
+    <pokemon-filters #pokemonFilters />
+    <pokemon-list
+      [pokemons]="
+        pokemons()!
+          | pokemonFilter: pokemonFiltersComponent().searchQuery()
+          | pokemonSort: pokemonFiltersComponent().sortBy()
+      "
+    />
+    <pokemon-pagination
+      [currentPage]="currentPage()"
+      (clickNextBtn)="reset()"
+      (clickPrevBtn)="reset()"
+    />
+  } @else {
+    <pokemon-error />
+  }
+} @placeholder (minimum 500ms) {
   <pokemon-skeleton numberSkeleton="12321321321" />
-} @else {
-  <div class="error-container">
-    <h3>{{ 'pokemon.page.error' | translate }}</h3>
-  </div>
+} @error {
+  <pokemon-error />
 }
-
-<div class="flex justify-between my-5">
-  <button
-    class="mt-2"
-    [disabled]="currentPage() === 1"
-    [routerLink]="['/pokemons/page', currentPage()! - 1]"
-  >
-    {{ 'pokemon.pagination.previous' | translate }}
-  </button>
-
-  <button class="mt-2" [routerLink]="['/pokemons/page', currentPage()! + 1]">
-    {{ 'pokemon.pagination.next' | translate }}
-  </button>
-</div>

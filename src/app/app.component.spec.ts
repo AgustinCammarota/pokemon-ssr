@@ -1,9 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AppComponent } from './app.component';
 import { provideRouter } from '@angular/router';
-import { Component } from '@angular/core';
-import { NavbarComponent } from '@shared/components/navbar/navbar.component';
+import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { provideTranslateService } from '@ngx-translate/core';
+import { AppComponent } from './app.component';
+import { NavbarComponent } from '@shared/components/navbar/navbar.component';
+import { describe, beforeEach, it, expect } from 'vitest';
 
 @Component({
   selector: 'navbar',
@@ -19,7 +20,11 @@ describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [provideRouter([]), provideTranslateService({ defaultLanguage: 'en' })],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        provideTranslateService({ defaultLanguage: 'en' }),
+      ],
     })
       .overrideComponent(AppComponent, {
         add: {
@@ -42,9 +47,13 @@ describe('AppComponent', () => {
 
   it('should render app-navbar', () => {
     const navbar = compiled.querySelector('navbar');
-    const router = compiled.querySelector('router-outlet');
 
     expect(navbar).toBeDefined();
+  });
+
+  it('should render outer-outlet', () => {
+    const router = compiled.querySelector('router-outlet');
+
     expect(router).toBeDefined();
   });
 });

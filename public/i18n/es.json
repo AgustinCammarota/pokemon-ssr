@@ -11,5 +11,8 @@
   "pokemon.meta.title": "Nombre del Pokemon",
   "pokemon.page.back": "Atras",
   "pokemon.page.abilities": "Poderes",
+  "pokemon.filter.name": "Por Nombre",
+  "pokemon.filter.id": "Por Id",
+  "pokemon.filter.placeholder": "Filtrar Pokemon",
   "pokemons.meta.title": "Pokemon SSR - Pagina"
 }

@@ -1,53 +1,14 @@
-@let myPokemon = pokemon()!;
+@let callService = pokemonResource.status() === 'resolved';
 
-@if (isLoading()) {
-  <section class="flex flex-col items-center justify-center mt-40">
-    <div
-      class="bg-white h-60 w-60 bg-opacity-25 rounded-lg shadow-md flex flex-col justify-center items-center p-4 cursor-pointer"
-    >
-      <div class="rounded-full animate-pulse bg-gray-300 w-24 h-24"></div>
-      <div class="flex text-center mt-5">
-        <div class="h-4 w-20 bg-gray-300 rounded animate-pulse"></div>
-      </div>
-    </div>
-
-    <div class="mt-5 h-6 w-28 bg-gray-300 rounded animate-pulse"></div>
-  </section>
-} @else if (isError()) {
-  <div>
-    <h3>{{ 'pokemon.page.error' | translate }}</h3>
-  </div>
-} @else {
-  <section class="flex flex-col justify-center mt-5">
-    <a class="font-bold" routerLink="/pokemons/page/1"><- {{ 'pokemon.page.back' | translate }}</a>
-    <div class="flex justify-center">
-      <h1 class="text-4xl font-bold capitalize my-5">{{ myPokemon?.name }}</h1>
-    </div>
-  </section>
-
-  <section class="flex flex-col justify-center items-center w-full">
-    @let path = myPokemon?.sprites?.other?.['official-artwork']?.front_default ?? 'default';
-
-    <img [ngSrc]="path" [alt]="myPokemon?.name" width="256" height="256" priority />
-
-    @let audio = myPokemon?.cries?.latest;
-
-    @if (audio) {
-      <audio controls>
-        <source [src]="audio" type="audio/wav" />
-      </audio>
-    }
-  </section>
-
-  <section class="flex flex-col justify-center items-center mt-5">
-    <h2 class="text-2xl font-bold mt-2">{{ 'pokemon.page.abilities' | translate }}</h2>
-    <div class="flex flex-wrap items-center gap-6">
-      @for (ability of myPokemon?.abilities; track ability?.ability?.name) {
-        @let abilityName = ability?.ability?.name;
-        <span class="text-xl mt-1 text-teal-50">
-          {{ abilityName }}
-        </span>
-      }
-    </div>
-  </section>
+@defer (when callService; hydrate when callService) {
+  @if (pokemonResource.hasValue()) {
+    @let myPokemon = pokemon()!;
+    <pokemon-detail [pokemon]="myPokemon" (clickHeader)="goBack()" />
+  } @else {
+    <pokemon-error />
+  }
+} @placeholder {
+  <pokemon-skeleton numberSkeleton="1" />
+} @error {
+  <pokemon-error />
 }

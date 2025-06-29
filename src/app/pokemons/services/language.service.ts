@@ -9,7 +9,7 @@ export class LanguageService {
   private cookie = inject(SsrCookieService);
   private translateService = inject(TranslateService);
 
-  public language = signal(this.cookie.get('lang') ?? 'en');
+  public readonly language = signal(this.cookie.get('lang') ?? 'en').asReadonly();
 
   public changeLanguage(lang: string): void {
     this.cookie.set('lang', lang);

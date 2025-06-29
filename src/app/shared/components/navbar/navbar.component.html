@@ -4,12 +4,10 @@
   </div>
 
   <div class="p-4 flex justify-center items-center gap-4">
-    <a class="hover:underline" routerLink="/pokemons/page/1" routerLinkActive="text-neutral-400">
-      {{ 'navbar.link.one' | translate }}
-    </a>
-
-    <a class="hover:underline" routerLink="/pokemons/favorites" routerLinkActive="text-neutral-400">
-      {{ 'navbar.link.two' | translate }}
-    </a>
+    @for (option of options(); track option.link) {
+      <a class="hover:underline" [routerLink]="option.link" routerLinkActive="text-neutral-400">
+        {{ option.text }}
+      </a>
+    }
   </div>
 </nav>

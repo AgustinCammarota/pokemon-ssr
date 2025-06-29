@@ -21,6 +21,7 @@
     "paths": {
       "@components/*": ["src/app/components/*"],
       "@environments/*": ["src/environments/*"],
+      "@pipes/*": ["src/app/pipes/*"],
       "@pokemons/*": ["src/app/pokemons/*"],
       "@shared/*": ["src/app/shared/*"],
       "@pages/*": ["src/app/pages/*"]

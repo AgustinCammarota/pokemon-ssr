@@ -4,6 +4,8 @@ import { PokemonListComponent } from './pokemon-list.component';
 import { SimplePokemon } from '../../interfaces';
 import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
+import { describe, beforeEach, it, expect } from 'vitest';
+import { provideZonelessChangeDetection } from '@angular/core';
 
 const mockPokemons: SimplePokemon[] = [
   {
@@ -24,7 +26,11 @@ describe('PokemonListComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PokemonListComponent],
-      providers: [provideRouter([]), provideTranslateService({ defaultLanguage: 'en' })],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        provideTranslateService({ defaultLanguage: 'en' }),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PokemonListComponent);
@@ -42,13 +48,5 @@ describe('PokemonListComponent', () => {
   it('should render the pokemon list', () => {
     const pokemonCard = compiled.querySelectorAll('pokemon-card');
     expect(pokemonCard.length).toBe(2);
-  });
-
-  it('should render empty message when pokemons is empty', () => {
-    fixture.componentRef.setInput('pokemons', []);
-    fixture.detectChanges();
-
-    const container = compiled.querySelector('#empty') as HTMLDivElement;
-    expect(container.innerText).toContain('No hay pokemons');
   });
 });

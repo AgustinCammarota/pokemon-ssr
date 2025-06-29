@@ -1,0 +1,20 @@
+<section class="flex gap-2 justify-between w-full my-6" id="filtersSection">
+  <input
+    class="block bg-slate-900 text-white border border-white px-2 py-1 rounded-sm"
+    type="text"
+    inputmode="text"
+    [placeholder]="'pokemon.filter.placeholder' | translate"
+    [formControl]="inputSearch"
+    (input)="searchQuery.set(inputSearch.value)"
+  />
+
+  <div class="flex justify-end items-center gap-2">
+    <button class="bg-cyan-700 hover:bg-cyan-600 text-white" (click)="sortBy.set('name')">
+      {{ 'pokemon.filter.name' | translate }}
+    </button>
+
+    <button class="bg-green-700 hover:bg-green-600 text-white" (click)="sortBy.set('id')">
+      {{ 'pokemon.filter.id' | translate }}
+    </button>
+  </div>
+</section>

@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, DeferBlockState, TestBed } from '@angular/core/testing';
 
 import PokemonPageComponent from './pokemon-page.component';
 import { provideRouter } from '@angular/router';
@@ -6,22 +6,29 @@ import { PokemonsService } from '@pokemons/services/pokemons.service';
 import { Pokemon } from '@pokemons/interfaces';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
+import { describe, beforeEach, it, expect, vi } from 'vitest';
+import { Component, provideZonelessChangeDetection } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
 
 const mockPokemon = {
   id: 1,
   name: 'bulbasaur',
 };
 
+@Component({ template: '' })
+class DummyComponent {}
+
 describe('PokemonPageComponent', () => {
   let component: PokemonPageComponent;
   let fixture: ComponentFixture<PokemonPageComponent>;
-  let mockPokemonService: jasmine.SpyObj<PokemonsService>;
+  let service: PokemonsService;
 
   beforeEach(async () => {
-    mockPokemonService = jasmine.createSpyObj('PokemonService', ['loadPokemon']);
     await TestBed.configureTestingModule({
       imports: [PokemonPageComponent],
       providers: [
+        provideZonelessChangeDetection(),
         provideTanStackQuery(
           new QueryClient({
             defaultOptions: {
@@ -31,17 +38,22 @@ describe('PokemonPageComponent', () => {
             },
           })
         ),
-        provideRouter([]),
+        provideHttpClient(),
+        provideClientHydration(withIncrementalHydration()),
+        provideRouter([{ path: 'pokemons', component: DummyComponent }]),
         provideTranslateService({ defaultLanguage: 'en' }),
-        { provide: PokemonsService, useValue: mockPokemonService },
       ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PokemonPageComponent);
+    service = TestBed.inject(PokemonsService);
     component = fixture.componentInstance;
-    mockPokemonService.loadPokemon.and.returnValue(
+    vi.spyOn(service, 'loadPokemon').mockReturnValue(
       new Promise((resolve) => resolve(mockPokemon as Pokemon))
     );
+    const deferBlockFixture = (await fixture.getDeferBlocks())[0];
+    await deferBlockFixture.render(DeferBlockState.Complete);
+
     fixture.detectChanges();
   });
 

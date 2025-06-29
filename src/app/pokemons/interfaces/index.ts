@@ -1,4 +1,5 @@
 export * from './simple-pokemon.interface';
-export * from './pokemon-api.response';
+export * from './pokemon-api-response.interface';
 export * from './pokemon.interface';
-export * from './language-interface';
+export * from './language.interface';
+export * from './options.interface';

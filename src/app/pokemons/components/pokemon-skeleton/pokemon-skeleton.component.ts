@@ -1,4 +1,4 @@
-import { Component, input, InputSignal } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'pokemon-skeleton',
@@ -6,5 +6,5 @@ import { Component, input, InputSignal } from '@angular/core';
   templateUrl: './pokemon-skeleton.component.html',
 })
 export class PokemonSkeletonComponent {
-  numberSkeleton: InputSignal<string> = input.required();
+  numberSkeleton = input.required<string>();
 }

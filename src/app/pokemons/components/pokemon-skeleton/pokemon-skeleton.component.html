@@ -1,4 +1,7 @@
-<div class="grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-5">
+@let classSkeleton =
+  numberSkeleton().length === 1 ? 'mt-36' : 'grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-5';
+
+<section [class]="classSkeleton" id="pokemonSkeleton">
   @for (pokemon of numberSkeleton().split(''); track $index) {
     <div
       class="bg-white h-44 bg-opacity-25 rounded-lg shadow-md flex flex-col justify-center items-center p-4 cursor-pointer"
@@ -9,4 +12,4 @@
       </div>
     </div>
   }
-</div>
+</section>
