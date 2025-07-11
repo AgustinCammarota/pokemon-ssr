@@ -6,7 +6,8 @@ import {
 import { provideRouter, withComponentInputBinding, withViewTransitions } from '@angular/router';
 import {
   provideClientHydration,
-  withEventReplay, withI18nSupport,
+  withEventReplay,
+  withI18nSupport,
   withIncrementalHydration,
 } from '@angular/platform-browser';
 import { HttpClient, provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
@@ -34,11 +35,7 @@ export const appConfig: ApplicationConfig = {
         skipInitialTransition: true,
       })
     ),
-    provideClientHydration(
-      withEventReplay(),
-      withIncrementalHydration(),
-      withI18nSupport()
-    ),
+    provideClientHydration(withEventReplay(), withIncrementalHydration(), withI18nSupport()),
     provideHttpClient(withFetch(), withInterceptors([cachingInterceptor])),
     provideTranslateService({
       defaultLanguage: 'en',
