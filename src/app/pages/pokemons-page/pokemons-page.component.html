@@ -4,7 +4,7 @@
 
 <hr class="my-2" />
 
-@defer (when (isSuccess() || isError()); hydrate on viewport) {
+@defer (when (isSuccess()); hydrate on viewport) {
   @if (pokemons()?.length) {
     <pokemon-filters #pokemonFilters />
     <pokemon-list
@@ -19,11 +19,17 @@
       (clickNextBtn)="reset()"
       (clickPrevBtn)="reset()"
     />
-  } @else {
-    <pokemon-error />
   }
-} @placeholder (minimum 500ms) {
+
+  @if (isError()) {
+    <pokemon-error>
+      <span>{{ 'pokemon.page.error' | translate }}</span>
+    </pokemon-error>
+  }
+} @placeholder {
   <pokemon-skeleton numberSkeleton="12321321321" />
 } @error {
-  <pokemon-error />
+  <pokemon-error>
+    <span>{{ 'pokemon.page.error' | translate }}</span>
+  </pokemon-error>
 }

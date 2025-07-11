@@ -5,12 +5,13 @@ import { serverRoutes } from './app.routes.server';
 import {
   provideClientHydration,
   withEventReplay,
+  withI18nSupport,
   withIncrementalHydration,
 } from '@angular/platform-browser';
 
 const serverConfig: ApplicationConfig = {
   providers: [
-    provideClientHydration(withEventReplay(), withIncrementalHydration()),
+    provideClientHydration(withEventReplay(), withIncrementalHydration(), withI18nSupport()),
     provideServerRendering(withRoutes(serverRoutes)),
   ],
 };

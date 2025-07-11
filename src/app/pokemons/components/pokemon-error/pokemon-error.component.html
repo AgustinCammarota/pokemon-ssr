@@ -2,5 +2,7 @@
   class="w-full h-36 mt-6 bg-neutral-300 text-slate-900 rounded border-2 border-red-700 p-4"
   id="errorSection"
 >
-  <h2 class="text-wrap text-2xl">{{ 'pokemon.page.error' | translate }}</h2>
+  <h2 class="text-wrap text-2xl">
+    <ng-content />
+  </h2>
 </section>

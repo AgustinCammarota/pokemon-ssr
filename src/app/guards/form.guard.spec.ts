@@ -1,0 +1,18 @@
+import { TestBed } from '@angular/core/testing';
+import { CanDeactivateFn } from '@angular/router';
+import { describe, beforeEach, it, expect } from 'vitest';
+
+import { formGuard } from './form.guard';
+
+describe('formGuard', () => {
+  const executeGuard: CanDeactivateFn<unknown> = (...guardParameters) =>
+    TestBed.runInInjectionContext(() => formGuard(...guardParameters));
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+  });
+
+  it('should be created', () => {
+    expect(executeGuard).toBeTruthy();
+  });
+});

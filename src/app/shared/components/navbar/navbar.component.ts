@@ -21,5 +21,13 @@ export class NavbarComponent {
       link: '/pokemons/favorites',
       text: this.translateService.instant('navbar.link.two'),
     },
+    {
+      link: '/berries',
+      text: this.translateService.instant('navbar.link.three'),
+    },
+    {
+      link: '/form',
+      text: this.translateService.instant('navbar.link.four'),
+    },
   ]).asReadonly();
 }

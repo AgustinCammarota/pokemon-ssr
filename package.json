@@ -26,7 +26,7 @@
     "@angular/ssr": "^20.0.3",
     "@ngx-translate/core": "^16.0.4",
     "@ngx-translate/http-loader": "^16.0.1",
-    "@tanstack/angular-query-experimental": "^5.81.2",
+    "@tanstack/angular-query-experimental": "^5.81.5",
     "express": "^4.18.2",
     "ngx-cookie-service-ssr": "^20.0.1",
     "rxjs": "~7.8.0",

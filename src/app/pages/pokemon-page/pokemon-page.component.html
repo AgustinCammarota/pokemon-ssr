@@ -5,10 +5,14 @@
     @let myPokemon = pokemon()!;
     <pokemon-detail [pokemon]="myPokemon" (clickHeader)="goBack()" />
   } @else {
-    <pokemon-error />
+    <pokemon-error>
+      <span>{{ 'pokemon.page.error' | translate }}</span>
+    </pokemon-error>
   }
 } @placeholder {
   <pokemon-skeleton numberSkeleton="1" />
 } @error {
-  <pokemon-error />
+  <pokemon-error>
+    <span>{{ 'pokemon.page.error' | translate }}</span>
+  </pokemon-error>
 }

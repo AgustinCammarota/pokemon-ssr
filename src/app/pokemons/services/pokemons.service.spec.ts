@@ -3,13 +3,13 @@ import { TestBed } from '@angular/core/testing';
 import { PokemonsService } from './pokemons.service';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { Pokemon, PokemonApiResponseInterface, SimplePokemon } from '../interfaces';
+import { PokemonApiResponse, SimplePokemon } from '../interfaces';
 import { catchError, defer } from 'rxjs';
 import { provideTranslateService } from '@ngx-translate/core';
 import { describe, beforeEach, it, expect, afterEach } from 'vitest';
 import { provideZonelessChangeDetection } from '@angular/core';
 
-const mockResponse: PokemonApiResponseInterface = {
+const mockResponse: PokemonApiResponse = {
   count: 1302,
   next: 'https://pokeapi.co/api/v2/pokemon/?offset=20&limit=20',
   previous: '1',
@@ -35,11 +35,6 @@ const mockPokemons: SimplePokemon[] = [
     name: 'ivysaur',
   },
 ];
-
-const mockPokemon = {
-  id: '1',
-  name: 'bulbasaur',
-};
 
 describe('PokemonsService', () => {
   let service: PokemonsService;
@@ -94,38 +89,24 @@ describe('PokemonsService', () => {
     request.flush(mockResponse);
   });
 
-  it('should load a pokemon by id', () => {
-    const observable$ = defer(() => service.loadPokemon('1'));
-
-    observable$.subscribe((pokemon) => {
-      expect(pokemon).toEqual(mockPokemon as unknown as Pokemon);
-    });
-
-    const request = httpMock.expectOne('https://pokeapi.co/api/v2/pokemon/1');
-
-    expect(request.request.method).toBe('GET');
-
-    request.flush(mockPokemon);
-  });
-
-  it('should load a pokemons', () => {
+  it('should load a berries', () => {
     const pokemonsNames = mockPokemons.map((pokemons) => pokemons.name);
 
-    const observable$ = defer(() => service.loadPokemons());
+    const observable$ = defer(() => service.loadBerries());
 
     observable$.subscribe((pokemons) => {
       expect(pokemons).toEqual(pokemonsNames);
     });
 
-    const request = httpMock.expectOne('https://pokeapi.co/api/v2/pokemon/?limit=5');
+    const request = httpMock.expectOne('https://pokeapi.co/api/v2/berry/?limit=5');
 
     expect(request.request.method).toBe('GET');
 
     request.flush(mockResponse);
   });
 
-  it('should load a pokemons - case not found', () => {
-    const observable$ = defer(() => service.loadPokemons());
+  it('should load a berries - case not found', () => {
+    const observable$ = defer(() => service.loadBerries());
 
     observable$
       .pipe(
@@ -136,7 +117,7 @@ describe('PokemonsService', () => {
       )
       .subscribe();
 
-    const request = httpMock.expectOne('https://pokeapi.co/api/v2/pokemon/?limit=5');
+    const request = httpMock.expectOne('https://pokeapi.co/api/v2/berry/?limit=5');
 
     expect(request.request.method).toBe('GET');
 

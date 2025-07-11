@@ -43,7 +43,7 @@ export default class PokemonsPageComponent {
 
   public pokemonFiltersComponent = viewChild.required<PokemonFiltersComponent>('pokemonFilters');
   public readonly pokemons = computed<SimplePokemon[] | undefined>(() => this.pokemonsQuery.data());
-  public readonly isSuccess = computed(() => this.pokemonsQuery.isSuccess());
+  public readonly isSuccess = computed(() => this.pokemonsQuery.status() === 'success');
   public readonly isError = computed(() => this.pokemonsQuery.isError());
   public readonly currentPage = toSignal<number>(
     this.route.params.pipe(

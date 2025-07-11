@@ -10,6 +10,18 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Server,
   },
   {
+    path: 'berries',
+    renderMode: RenderMode.Server,
+  },
+  {
+    path: 'form',
+    renderMode: RenderMode.Prerender,
+  },
+  {
+    path: '',
+    renderMode: RenderMode.Server,
+  },
+  {
     path: '**',
     renderMode: RenderMode.Server,
   },
